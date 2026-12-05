@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"/>
+<meta name="theme-color" content="#1b1008"/>
+<title>शुभ विवाह – पंकज & मोनिका | 11 दिसम्बर 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Noto+Serif+Devanagari:wght@300;400;600&family=Tiro+Devanagari+Hindi:ital@0;1&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet"/>
+
+<style>
+/* ════════════════════════════════════════════════════
+   PALETTE  — Saffron · Deep Teal · Antique Gold · Ivory
+   Inspired by: marigold garlands, silk dupatta,
+   Rajasthani block print, candlelit mandap
+   ════════════════════════════════════════════════════ */
+:root {
+  /* Core backgrounds */
+  --night:   #0f0b06;   /* deepest dark — opening, closing      */
+  --dusk:    #1b1008;   /* second dark — events, invitation      */
+  --parch:   #f9f3e8;   /* warm parchment — light sections       */
+  --silk:    #fdf8f1;   /* near-white silk — cards, details      */
+
+  /* Accent palette */
+  --saffron: #d4631a;   /* saffron orange — primary accent       */
+  --saff-lt: #e8884a;   /* lighter saffron — hover, glow         */
+  --teal:    #1b5461;   /* deep teal — secondary accent          */
+  --teal-lt: #247088;   /* lighter teal                          */
+  --gold:    #c49a2a;   /* antique gold — lines, ornaments       */
+  --gold-dk: #9a7220;   /* darker gold                           */
+
+  /* Text */
+  --ink:     #1a1206;   /* near-black                            */
+  --ink2:    #4a3520;   /* mid brown — secondary text            */
+  --ink3:    #7a6040;   /* soft — captions, metadata             */
+
+  /* On-dark text */
+  --cream:   rgba(252,242,220,.88);
+  --cream2:  rgba(252,242,220,.52);
+  --cream3:  rgba(252,242,220,.32);
+
+  /* Divider */
+  --rule:    rgba(196,154,42,.35);
+}
+
+/* ── RESET ─────────────────────────────────────── */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Noto Serif Devanagari',serif;
+  background:var(--night);
+  color:var(--ink);
+  overflow-x:hidden;
+  line-height:1.72;
+  -webkit-font-smoothing:antialiased;
+}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+
+/* ── PETAL CANVAS ──────────────────────────────── */
+#petal-canvas{
+  position:fixed;inset:0;pointer-events:none;z-index:9000;
+  opacity:1;transition:opacity 3s ease;
+}
+#petal-canvas.done{opacity:0}
+
+/* ════════════════════════════════════════════════════
+   OPENING SCREEN
+   Full photo + saffron title treatment
+   ════════════════════════════════════════════════════ */
+#opening{
+  position:fixed;inset:0;z-index:9999;
+  background:var(--night);overflow:hidden;
+  transition:opacity .9s ease;
+}
+#opening.closing{opacity:0;pointer-events:none}
+
+.op-bg{
+  position:absolute;inset:0;
+  /* Warm radial glow — candles in the mandap */
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 75%, rgba(180,90,20,.22) 0%, transparent 70%),
+    radial-gradient(ellipse 100% 60% at 30% 90%, rgba(27,84,97,.18) 0%, transparent 60%),
+    var(--night);
+}
+
+.op-photo{
+  position:absolute;inset:0;
+  width:100%;height:100%;
+  object-fit:cover;object-position:center 20%;
+  opacity:.5;
+  mix-blend-mode:luminosity;
+  filter:sepia(.15) saturate(1.1);
+}
+
+.op-scrim{
+  position:absolute;inset:0;
+  background:linear-gradient(
+    to bottom,
+    rgba(15,11,6,.5)   0%,
+    rgba(15,11,6,.1)  28%,
+    rgba(15,11,6,.1)  52%,
+    rgba(15,11,6,.75) 78%,
+    rgba(15,11,6,.97) 100%
+  );
+}
+
+/* Saffron stripe at top — the distinctive visual key */
+.op-stripe{
+  position:absolute;top:0;left:0;right:0;
+  height:3px;
+  background:linear-gradient(90deg, transparent 0%, var(--saffron) 20%, var(--gold) 50%, var(--saffron) 80%, transparent 100%);
+}
+
+/* Teal stripe at bottom */
+.op-stripe-b{
+  position:absolute;bottom:0;left:0;right:0;
+  height:2px;
+  background:linear-gradient(90deg, transparent 0%, var(--teal) 25%, var(--teal-lt) 50%, var(--teal) 75%, transparent 100%);
+}
+
+.op-content{
+  position:absolute;bottom:0;left:0;right:0;
+  padding:0 28px 52px;
+  text-align:center;
+}
+
+.op-om{
+  font-size:1.5rem;
+  color:rgba(196,154,42,.65);
+  display:block;
+  margin-bottom:20px;
+  opacity:0;
+  animation:aFade .8s .3s ease forwards;
+}
+
+.op-eyebrow{
+  font-family:'Tiro Devanagari Hindi',serif;
+  font-style:italic;
+  font-size:.8rem;
+  color:var(--cream2);
+  display:block;
+  margin-bottom:14px;
+  letter-spacing:.03em;
+  opacity:0;
+  animation:aFade .8s .6s ease forwards;
+}
+
+.op-names{
+  font-family:'Yatra One',cursive;
+  font-size:clamp(2.4rem,12vw,3.2rem);
+  line-height:1.15;
+  /* Saffron-to-gold shimmer — one intentional gradient use */
+  background:linear-gradient(135deg, #f0c060 0%, #e88030 40%, #f0c060 70%, #c49a2a 100%);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  opacity:0;
+  animation:aRise 1s .9s ease forwards;
+}
+
+.op-amp{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:.55em;
+  opacity:.75;
+  display:inline-block;
+  margin:0 .15em;
+  vertical-align:middle;
+}
+
+.op-date{
+  font-family:'Tiro Devanagari Hindi',serif;
+  font-size:.88rem;
+  color:var(--cream2);
+  margin-top:10px;
+  letter-spacing:.05em;
+  opacity:0;
+  animation:aFade .8s 1.4s ease forwards;
+}
+
+.op-divider{
+  display:flex;align-items:center;gap:10px;
+  max-width:200px;margin:22px auto;
+  opacity:0;animation:aFade .6s 1.7s ease forwards;
+}
+.op-divider::before,.op-divider::after{
+  content:'';flex:1;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+}
+.op-divider span{
+  color:var(--gold);font-size:.7rem;opacity:.8;
+}
+
+.op-cta{
+  font-family:'Noto Serif Devanagari',serif;
+  font-size:.88rem;font-weight:600;
+  color:var(--night);
+  background:linear-gradient(135deg, var(--saff-lt) 0%, var(--saffron) 100%);
+  border:none;
+  padding:13px 32px;
+  border-radius:1px;
+  cursor:pointer;
+  letter-spacing:.03em;
+  opacity:0;
+  animation:aFade .8s 2s ease forwards;
+  transition:filter .2s, transform .15s;
+  min-height:46px;
+  box-shadow:0 4px 24px rgba(212,99,26,.35);
+}
+.op-cta:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.op-cta:active{transform:translateY(0)}
+
+@keyframes aFade{from{opacity:0}to{opacity:1}}
+@keyframes aRise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── MAIN ──────────────────────────────────────── */
+#main{opacity:0;transition:opacity .9s ease}
+#main.visible{opacity:1}
+
+/* ── SCROLL REVEAL ─────────────────────────────── */
+.sr{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.sr.in{opacity:1;transform:translateY(0)}
+.sr-l{opacity:0;transform:translateX(-18px);transition:opacity .6s ease,transform .6s ease}
+.sr-l.in{opacity:1;transform:translateX(0)}
+
+/* ════════════════════════════════════════════════════
+   SHARED TYPE & COMPONENTS
+   ════════════════════════════════════════════════════ */
+.eyebrow{
+  font-family:'Tiro Devanagari Hindi',serif;
+  font-style:italic;font-size:.78rem;
+  display:block;margin-bottom:10px;letter-spacing:.02em;
+}
+.ey-light{color:var(--cream3)}
+.ey-dark{color:var(--ink3)}
+.ey-saffron{color:rgba(212,99,26,.7)}
+
+.h1-dark{
+  font-family:'Yatra One',cursive;
+  font-size:clamp(1.7rem,7vw,2.3rem);
+  color:var(--cream);line-height:1.2;
+}
+.h1-light{
+  font-family:'Yatra One',cursive;
+  font-size:clamp(1.7rem,7vw,2.3rem);
+  color:var(--saffron);line-height:1.2;
+}
+
+/* Gold rule — used exactly twice */
+.g-rule{
+  display:flex;align-items:center;gap:10px;margin:16px 0;
+}
+.g-rule::before,.g-rule::after{
+  content:'';flex:1;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+}
+.g-rule span{color:var(--gold);font-size:.65rem;opacity:.8;flex-shrink:0}
+.g-rule.c{max-width:220px;margin-left:auto;margin-right:auto}
+
+/* ════════════════════════════════════════════════════
+   SCENE 1 — MANGALACHARAN
+   Deep night. Saffron Om. Quiet.
+   ════════════════════════════════════════════════════ */
+#s-mangal{
+  background:var(--night);
+  padding:76px 32px 60px;
+  text-align:center;
+}
+.m-om{
+  font-size:2rem;
+  color:var(--saffron);
+  opacity:.7;
+  display:block;
+  margin-bottom:28px;
+  filter:drop-shadow(0 0 12px rgba(212,99,26,.4));
+}
+.m-shloka{
+  font-family:'Tiro Devanagari Hindi',serif;
+  font-style:italic;font-size:.88rem;
+  color:var(--cream3);
+  line-height:2.2;max-width:300px;margin:0 auto;
+}
+.m-poem{
+  font-family:'Tiro Devanagari Hindi',serif;
+  font-style:italic;font-size:.95rem;
+  color:var(--cream2);
+  line-height:2.1;margin-top:34px;
+  max-width:290px;margin-left:auto;margin-right:auto;
+}
+
+/* ════════════════════════════════════════════════════
+   SCENE 2 — COUPLE HERO
+   Full-bleed photo. Names emerge from warm dark.
+   ════════════════════════════════════════════════════ */
+#s-hero{
+  position:relative;overflow:hidden;
+  background:var(--night);
+}
+.hero-img{
+  width:100%;
+  max-height:94vh;
+  min-height:60vw;
+  object-fit:cover;
+  object-position:center 15%;
+  display:block;
+  filter:sepia(.08) saturate(1.05);
+}
+.hero-scrim{
+  position:absolute;inset:0;
+  background:linear-gradient(
+    to bottom,
+    rgba(15,11,6,.0)  0%,
+    rgba(15,11,6,.0)  42%,
+    rgba(15,11,6,.55) 68%,
+    rgba(15,11,6,.92) 88%,
+    rgba(15,11,6,1.0) 100%
+  );
+}
+/* Warm saffron glow at the very bottom */
+.hero-glow{
+  position:absolute;bottom:0;left:0;right:0;
+  height:200px;
+  background:radial-gradient(ellipse 60% 100% at 50% 100%, rgba(180,80,10,.22) 0%, transparent 70%);
+  pointer-events:none;
+}
+.hero-text{
+  position:absolute;bottom:0;left:0;right:0;
+  padding:0 24px 44px;
+  text-align:center;
+}
+.hero-vakra{
+  font-family:'Tiro Devanagari Hindi',serif;
+  font-style:italic;font-size:.76rem;
+  color:var(--cream3);line-height:1.9;
+  margin-bottom:18px;
+}
+.hero-names{
+  font-family:'Yatra One',cursive;
+  font-size:clamp(2rem,10vw,2.8rem);
+  line-height:1.15;
+  background:linear-gradient(135deg, #f4c860 0%, #e07828 45%, #f4c860 100%);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.hero-amp{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:.58em;opacity:.8;
+  display:inline-block;margin:0 .15em;
+  vertical-align:middle;
+}
+.hero-sub{
+  font-family:'Tiro Devanagari Hindi',serif;
+  font-size:.84rem;color:var(--cream2);
+  margin-top:8px;
+}
+
+/* ════════════════════════════════════════════════════
+   SCENE 3 — COUPLE INFO
+   Warm parchment. Saffron role labels. Teal sep.
+   ════════════════════════════════════════════════════ */
+#s-couple{
+  background:var(--parch);
+  padding:60px 28px 56px;
+  max-width:540px;margin:0 auto;
+}
+/* Full-width bg needed */
+.couple-bg{background:var(--parch)}
+
+.person-block{margin-bottom:36px}
+.person-block:last-child{margin-bottom:0}
+
+.p-role{
+  font-size:.7rem;font-family:'Noto Serif Devanagari',serif;
+  letter-spacing:.08em;text-transform:uppercase;
+  margin-bottom:5px;
+  color:var(--saffron);
+}
+.p-name{
+  font-family:'Yatra One',cursive;
+  font-size:1.55rem;color:var(--teal);
+  line-height:1.2;margin-bottom:10px;
+}
+.p-lineage{
+  font-family:'Tiro Devanagari Hindi',serif;
+  font-size:.9rem;color:var(--ink);line-height:1.9;
+}
+.p-addr{
+  font-family:'Tiro Devanagari Hindi',serif;
+  font-size:.8rem;color:var(--ink2);
+  margin-top:7px;line-height:1.75;
+}
+
+/* Teal "संग" separator */
+.sang{
+  display:flex;align-items:center;gap:14px;
+  margin:6px 0 36px;
+}
+.sang::before,.sang::after{
+  content:'';flex:1;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(27,84,97,.3),transparent);
+}
+.sang span{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;font-size:1rem;
+  color:var(--teal);white-space:nowrap;
+}
+
+/* ════════════════════════════════════════════════════
+   SCENE 4 — EVENTS
+   Deep dusk. Saffron main event. Clean.
+   ════════════════════════════════════════════════════ */
+#s-events{
+  background:var(--dusk);
+  padding:72px 0 64px;
+}
+.ev-wrap{max-width:480px;margin:0 auto;padding:0 28px}
+.ev-head{margin-bottom:40px}
+
+.timeline{position:relative;padding-left:28px}
+.timeline::before{
+  content:'';
+  position:absolute;left:4px;top:12px;bottom:12px;
+  width:1px;
+  background:linear-gradient(to bottom, transparent, var(--gold), var(--saffron), var(--gold), transparent);
+  opacity:.4;
+}
+
+.tl-row{
+  display:flex;align-items:flex-start;gap:18px;
+  padding:16px 0;
+  border-bottom:1px solid rgba(196,154,42,.1);
+  opacity:0;transform:translateX(-10px);
+  transition:opacity .55s ease,transform .55s ease;
+}
+.tl-row:last-child{border-bottom:none}
+.tl-row.in{opacity:1;transform:translateX(0)}
+
+.tl-dot{
+  flex-shrink:0;position:absolute;left:0;
+  width:9px;height:9px;border-radius:50%;
+  background:var(--dusk);
+  border:1.5px solid rgba(196,154,42,.5);
+  margin-top:6px;z-index:1;
+}
+.tl-row.main-ev .tl-dot{
+  background:var(--saffron);border-color:var(--saff-lt);
+  width:11px;height:11px;margin-top:5px;
+  box-shadow:0 0 14px rgba(212,99,26,.55),0 0 4px rgba(212,99,26,.4);
+}
+
+/* Need relative on row for dot positioning */
+.tl-row{position:relative}
+
+.tl-name{
+  font-family:'Yatra One',cursive;
+  font-size:1.2rem;color:var(--cream);line-height:1.25;
+}
+.tl-row.main-ev .tl-name{
+  font-size:1.42rem;
+  color:var(--saff-lt);
+}
+.tl-meta{
+  font-size:.77rem;color:var(--cream3);
+  margin-top:3px;font-family:'Noto Serif Devanagari',serif;
+}
+.tl-row.main-ev .tl-meta{color:rgba(196,154,42,.65)}
+
+/* ════════════════════════════════════════════════════
+   SCENE 5 — INVITATION MESSAGE
+   Night. Gold rule. Intimate.
+   ════════════════════════════════════════════════════ */
+#s-paavan{
+  background:var(--night);
+  padding:80px 32px 72px;
+  text-align:center;
+}
+.pv-title{
+  font-family:'Yatra One',cursive;
+  font-size:clamp(1.7rem,7vw,2.1rem);
+  color:var(--saffron);
+  margin-bottom:22px;line-height:1.3;
+}
+.pv-text{
+  font-family:'Tiro Devanagari Hindi',serif;
+  font-style:italic;font-size:.93rem;
+  color:var(--cream2);line-height:2.2;
+  max-width:270px;margin:0 auto;
+}
+
+/* ════════════════════════════════════════════════════
+   SCENE 6 — VENUE
+   Silk background. Teal venue name. Clear.
+   ════════════════════════════════════════════════════ */
+.venue-bg{background:var(--silk)}
+#s-venue{
+  padding:64px 28px 60px;
+  max-width:540px;margin:0 auto;
+}
+.vn-name{
+  font-family:'Yatra One',cursive;
+  font-size:1.65rem;color:var(--teal);margin-bottom:6px;
+}
+.vn-addr{
+  font-family:'Tiro Devanagari Hindi',serif;
+  font-size:.9rem;color:var(--ink);line-height:1.95;margin-bottom:22px;
+}
+.vn-note{
+  font-family:'Tiro Devanagari Hindi',serif;
+  font-size:.85rem;color:var(--ink2);line-height:1.9;
+  padding:16px 0 22px;
+  border-top:1px solid rgba(27,84,97,.15);
+  border-bottom:1px solid rgba(27,84,97,.15);
+  margin-bottom:26px;
+}
+.vn-note strong{color:var(--teal);font-weight:600}
+
+.map-row{display:flex;gap:10px;flex-wrap:wrap}
+.m-btn{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:11px 20px;border:none;border-radius:1px;
+  font-size:.82rem;font-family:'Noto Serif Devanagari',serif;
+  font-weight:600;cursor:pointer;
+  transition:filter .2s;min-height:44px;
+}
+.m-btn.maps{background:var(--teal);color:#fff}
+.m-btn.maps:hover{filter:brightness(1.15)}
+.m-btn.waze{background:transparent;color:var(--teal);border:1.5px solid var(--teal)}
+.m-btn.waze:hover{background:rgba(27,84,97,.08)}
+
+/* ════════════════════════════════════════════════════
+   SCENE 7 — FAMILY
+   Parchment. No boxes. Clear columns.
+   ════════════════════════════════════════════════════ */
+.family-bg{background:var(--parch)}
+#s-family{
+  padding:60px 28px 56px;
+  max-width:540px;margin:0 auto;
+  border-top:1px solid rgba(196,154,42,.2);
+}
+.f-cols{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:28px 20px;margin-bottom:28px;
+}
+@media(max-width:360px){.f-cols{grid-template-columns:1fr}}
+.f-label{
+  font-size:.7rem;font-family:'Noto Serif Devanagari',serif;
+  letter-spacing:.06em;text-transform:uppercase;
+  margin-bottom:9px;color:var(--teal);
+}
+.f-names{
+  font-family:'Tiro Devanagari Hindi',serif;
+  font-size:.88rem;color:var(--ink);line-height:1.95;
+}
+.f-akanksha{
+  padding-top:20px;
+  border-top:1px solid rgba(196,154,42,.2);
+  margin-bottom:22px;
+}
+.f-akanksha .f-label{color:var(--saffron)}
+.f-akanksha-names{
+  font-family:'Tiro Devanagari Hindi',serif;
+  font-size:.9rem;color:var(--ink);
+}
+.f-bal{
+  padding-top:20px;
+  border-top:1px solid rgba(196,154,42,.2);
+}
+.f-bal p{
+  font-family:'Tiro Devanagari Hindi',serif;
+  font-style:italic;font-size:.88rem;
+  color:var(--ink2);line-height:1.95;
+}
+.f-bal p strong{color:var(--saffron);font-style:normal}
+.f-bal p .kids{color:var(--gold-dk);font-style:normal}
+
+/* ════════════════════════════════════════════════════
+   SCENE 8 — COUNTDOWN + CLOSE
+   Night. Saffron numbers. Teal CTA.
+   ════════════════════════════════════════════════════ */
+#s-closing{
+  background:var(--night);
+  padding:80px 28px 88px;
+  text-align:center;
+}
+.cd-row{
+  display:flex;justify-content:center;
+  gap:0;margin:30px 0 52px;
+  border:1px solid rgba(196,154,42,.22);
+  max-width:280px;margin-left:auto;margin-right:auto;
+}
+.cd-row{margin-top:30px;margin-bottom:52px}
+.cd-cell{
+  flex:1;padding:16px 8px 12px;
+  position:relative;
+}
+.cd-cell:not(:last-child){
+  border-right:1px solid rgba(196,154,42,.18);
+}
+.cd-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2.4rem;font-weight:300;
+  color:var(--saffron);
+  display:block;line-height:1;
+}
+.cd-label{
+  font-size:.6rem;color:var(--cream3);
+  display:block;margin-top:5px;
+  font-family:'Noto Serif Devanagari',serif;
+}
+
+.cl-blessing{
+  font-family:'Tiro Devanagari Hindi',serif;
+  font-style:italic;font-size:.9rem;
+  color:var(--cream2);line-height:2.1;
+  max-width:260px;margin:0 auto 32px;
+}
+.act-row{
+  display:flex;flex-wrap:wrap;gap:10px;
+  justify-content:center;margin-bottom:48px;
+}
+.a-btn{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:12px 22px;border-radius:1px;
+  font-size:.82rem;font-family:'Noto Serif Devanagari',serif;
+  font-weight:600;cursor:pointer;min-height:44px;
+  transition:filter .2s, transform .15s;border:none;
+}
+.a-btn:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.a-btn.loc{background:var(--teal);color:#fff}
+.a-btn.wa{background:#25d366;color:#fff}
+.a-btn.cal{
+  background:transparent;color:var(--cream2);
+  border:1px solid rgba(196,154,42,.3);
+}
+.a-btn.cal:hover{border-color:rgba(196,154,42,.7);color:var(--cream)}
+
+.cl-couple{
+  font-family:'Yatra One',cursive;
+  font-size:clamp(1.7rem,8vw,2.3rem);
+  line-height:1.15;
+  background:linear-gradient(135deg, #f4c860 0%, #e07828 50%, #f4c860 100%);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  margin-bottom:8px;
+}
+.cl-amp{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;font-size:.58em;opacity:.75;
+  display:inline-block;margin:0 .15em;vertical-align:middle;
+}
+.cl-date{
+  font-family:'Tiro Devanagari Hindi',serif;
+  font-size:.84rem;color:var(--cream3);letter-spacing:.05em;
+}
+
+/* ── FOOTER ────────────────────────────────────── */
+#footer{
+  background:var(--night);
+  border-top:1px solid rgba(196,154,42,.12);
+  padding:22px 24px;text-align:center;
+}
+#footer p{font-size:.7rem;color:var(--cream3);opacity:.5;line-height:1.9}
+
+/* ── REDUCED MOTION ────────────────────────────── */
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<canvas id="petal-canvas"></canvas>
+
+<!-- ══════════════════════════════════════════════════
+     OPENING
+     Photo + saffron names + teal bottom stripe
+════════════════════════════════════════════════════ -->
+<div id="opening">
+  <div class="op-bg"></div>
+  <img class="op-photo" src="couple.jpg" alt="पंकज & मोनिका"
+       onerror="this.style.display='none'"/>
+  <div class="op-scrim"></div>
+  <div class="op-stripe"></div>
+  <div class="op-stripe-b"></div>
+
+  <div class="op-content">
+    <span class="op-om">🕉️</span>
+    <span class="op-eyebrow">सादर आमंत्रण</span>
+    <h1 class="op-names">पंकज<span class="op-amp">&amp;</span>मोनिका</h1>
+    <p class="op-date">११ दिसम्बर २०२६ &ensp;·&ensp; शुक्रवार</p>
+    <div class="op-divider"><span>✦</span></div>
+    <button class="op-cta" onclick="openInvitation()">आमंत्रण खोलें</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     MAIN INVITATION
+════════════════════════════════════════════════════ -->
+<div id="main">
+
+  <!-- 1 · MANGALACHARAN ──────────────────────────── -->
+  <section id="s-mangal">
+    <div style="max-width:340px;margin:0 auto">
+      <span class="m-om sr">🕉️</span>
+      <p class="m-shloka sr">
+        मंगलम् भगवान विष्णु, मंगलम् गरुणध्वजः ।<br/>
+        मंगलम् पुण्डरीकाक्षः, मंगलाय तनोऽस्त्रिः ॥
+      </p>
+      <p class="m-poem sr">
+        दो फूल खिले दो उपवन मिले, दो सपनों ने शिंगार किया,<br/>
+        दो दूर देश के पथिकों ने संग-संग चलना स्वीकार किया।।
+      </p>
+    </div>
+  </section>
+
+  <!-- 2 · COUPLE PHOTO HERO ──────────────────────── -->
+  <section id="s-hero">
+    <img class="hero-img sr"
+         src="couple.jpg" alt="पंकज और मोनिका"
+         onerror="this.closest('section').style.display='none'"/>
+    <div class="hero-scrim"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-text sr">
+      <p class="hero-vakra">
+        वक्रतुण्ड महाकाय सूर्य कोटि समप्रभः ।<br/>
+        निर्विघ्नं कुरुमे देव सर्व कार्येषु सर्वदा ।।
+      </p>
+      <div class="hero-names">पंकज<span class="hero-amp">&amp;</span>मोनिका</div>
+      <p class="hero-sub">स्नेही स्वजन, ईश्वर की असीम कृपा से…</p>
+    </div>
+  </section>
+
+  <!-- 3 · COUPLE DETAILS ──────────────────────────── -->
+  <div class="couple-bg">
+    <section id="s-couple">
+      <!-- GROOM -->
+      <div class="person-block sr-l">
+        <div class="p-role">वर</div>
+        <div class="p-name">चिरंजीवी पंकज कु. गुप्ता</div>
+        <div class="p-lineage">
+          सुपुत्र – श्रीमती धर्मशीला देवी<br/>
+          एवं श्री जवाहर प्रसाद
+        </div>
+        <div class="p-addr">
+          ग्राम – सरेयाँ, पोस्ट – बिलोटी, थाना – शाहपुर<br/>
+          जिला – भोजपुर आरा (बिहार) पिन 802154
+        </div>
+      </div>
+
+      <div class="sang sr"><span>संग</span></div>
+
+      <!-- BRIDE -->
+      <div class="person-block sr-l">
+        <div class="p-role">वधू</div>
+        <div class="p-name">आयुष्मती मोनिका कुमारी</div>
+        <div class="p-lineage">
+          सुपुत्री – श्रीमती ललिता देवी<br/>
+          एवं श्री मदन मोहन प्रसाद
+        </div>
+        <div class="p-addr">
+          अशियाना नगर, फेज 2, शक्तिपुरम कालोनी<br/>
+          पटना 800025 (बिहार)
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 4 · EVENTS TIMELINE ─────────────────────────── -->
+  <section id="s-events">
+    <div class="ev-wrap">
+      <div class="ev-head sr">
+        <span class="eyebrow ey-light">मांगलिक</span>
+        <h2 class="h1-dark">मांगलिक कार्यक्रम</h2>
+      </div>
+      <div class="timeline">
+
+        <div class="tl-row sr" data-delay="0">
+          <div class="tl-dot"></div>
+          <div>
+            <div class="tl-name">शुभ तिलक</div>
+            <div class="tl-meta">07 दिसम्बर 2026 &nbsp;·&nbsp; सोमवार</div>
+          </div>
+        </div>
+
+        <div class="tl-row sr" data-delay="80">
+          <div class="tl-dot"></div>
+          <div>
+            <div class="tl-name">हल्दी कलश</div>
+            <div class="tl-meta">08 दिसम्बर 2026 &nbsp;·&nbsp; मंगलवार</div>
+          </div>
+        </div>
+
+        <div class="tl-row sr" data-delay="160">
+          <div class="tl-dot"></div>
+          <div>
+            <div class="tl-name">शुभ मेहंदी</div>
+            <div class="tl-meta">09 दिसम्बर 2026 &nbsp;·&nbsp; बुधवार</div>
+          </div>
+        </div>
+
+        <div class="tl-row main-ev sr" data-delay="240">
+          <div class="tl-dot"></div>
+          <div>
+            <div class="tl-name">शुभ विवाह</div>
+            <div class="tl-meta">11 दिसम्बर 2026 &nbsp;·&nbsp; शुक्रवार</div>
+          </div>
+        </div>
+
+        <div class="tl-row sr" data-delay="320">
+          <div class="tl-dot"></div>
+          <div>
+            <div class="tl-name">शुभ विदाई</div>
+            <div class="tl-meta">12 दिसम्बर 2026 &nbsp;·&nbsp; शनिवार</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · INVITATION MESSAGE ──────────────────────── -->
+  <section id="s-paavan">
+    <div style="max-width:320px;margin:0 auto">
+      <span class="eyebrow ey-light sr">आमंत्रण</span>
+      <div class="g-rule c sr"><span>✦</span></div>
+      <h2 class="pv-title sr">पावन परिणय</h2>
+      <p class="pv-text sr">
+        की मांगलिक वेला पर उपस्थित होकर वर-कन्या को
+        शुभाशीर्वाद प्रदान कर हमें अनुगृहीत करें ।
+      </p>
+    </div>
+  </section>
+
+  <!-- 6 · VENUE ───────────────────────────────────── -->
+  <div class="venue-bg">
+    <section id="s-venue">
+      <span class="eyebrow ey-saffron sr">विवाह स्थल</span>
+      <div class="vn-name sr">बिन्दा वाटिका</div>
+      <p class="vn-addr sr">
+        मोर्या पथ, जगदेव पथ<br/>
+        पटना – 800014 (बिहार)
+      </p>
+      <p class="vn-note sr">
+        🚗 बारात <strong>सुमित्रा भवन</strong>, ग्राम – सरेयाँ बिलोटी से
+        दोपहर <strong>2 बजे</strong> प्रस्थान करेगी ।<br/>
+        बिन्दा वाटिका, मोर्या पथ, जगदेव पथ, पटना 800014 के लिए ।
+      </p>
+      <div class="map-row sr">
+        <a class="m-btn maps"
+           href="https://www.google.com/maps/search/Binda+Vatika+Jagdev+Path+Patna+800014"
+           target="_blank" rel="noopener">📍 Google Maps</a>
+        <a class="m-btn waze"
+           href="https://waze.com/ul?q=Binda+Vatika+Jagdev+Path+Patna"
+           target="_blank" rel="noopener">🗺 Waze</a>
+      </div>
+    </section>
+  </div>
+
+  <!-- 7 · FAMILY ──────────────────────────────────── -->
+  <div class="family-bg">
+    <section id="s-family">
+      <span class="eyebrow ey-dark sr">स्वजन</span>
+      <h2 class="h1-light sr" style="margin-bottom:28px">परिवार</h2>
+
+      <div class="f-cols sr">
+        <div>
+          <div class="f-label">दर्शनाभिलाषी</div>
+          <div class="f-names">
+            सुधीर कुमार<br/>
+            पवन कुमार (राजा)<br/>
+            सचिन (गोलू)<br/>
+            रवि रोनी<br/>
+            संतोष प्रसाद<br/>
+            भोला, मुन्ना, राजू<br/>
+            मोहन, रामबाबू, श्यामबाबू<br/>
+            एवं समस्त रोनियार परिवार
+          </div>
+        </div>
+        <div>
+          <div class="f-label">स्वागतकर्ता</div>
+          <div class="f-names">
+            श्री भगवान प्रसाद<br/>
+            संतोष प्रसाद<br/>
+            श्रीकान्त प्रसाद<br/>
+            श्रीकान्त प्रसाद<br/>
+            (I.T.B.P)
+          </div>
+        </div>
+      </div>
+
+      <div class="f-akanksha sr">
+        <div class="f-label">आकांक्षी</div>
+        <div class="f-akanksha-names">
+          श्री जवाहर प्रसाद &nbsp;·&nbsp; श्री शंकर प्रसाद
+        </div>
+      </div>
+
+      <div class="f-bal sr">
+        <p>
+          <strong>बाल आग्रह —</strong> नन्हें नन्हें पांव है मेरे,
+          कैसे आऊं बुलाने को — मेले <strong>मामू</strong> की शादी में,
+          आप भूल न जाना आने को…<br/>
+          <span class="kids">— आर्यन, लाडो, छोटा, गुलगुल</span>
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <!-- 8 · COUNTDOWN + CLOSE ───────────────────────── -->
+  <section id="s-closing">
+    <div style="max-width:400px;margin:0 auto">
+      <span class="eyebrow ey-light sr">11 दिसम्बर 2026</span>
+      <h2 class="h1-dark sr">शुभ विवाह में शेष समय</h2>
+
+      <div class="cd-row sr">
+        <div class="cd-cell">
+          <span class="cd-num" id="cd-d">--</span>
+          <span class="cd-label">दिन</span>
+        </div>
+        <div class="cd-cell">
+          <span class="cd-num" id="cd-h">--</span>
+          <span class="cd-label">घंटे</span>
+        </div>
+        <div class="cd-cell">
+          <span class="cd-num" id="cd-m">--</span>
+          <span class="cd-label">मिनट</span>
+        </div>
+        <div class="cd-cell">
+          <span class="cd-num" id="cd-s">--</span>
+          <span class="cd-label">सेकंड</span>
+        </div>
+      </div>
+
+      <p class="cl-blessing sr">
+        आपकी उपस्थिति हमारे लिए<br/>ईश्वर के आशीर्वाद के समान है ।
+      </p>
+
+      <div class="act-row sr">
+        <a class="a-btn loc"
+           href="https://www.google.com/maps/search/Binda+Vatika+Jagdev+Path+Patna+800014"
+           target="_blank" rel="noopener">📍 स्थान देखें</a>
+        <a class="a-btn wa"
+           href="https://api.whatsapp.com/send?text=पंकज%20%26%20मोनिका%20के%20विवाह%20में%20आपको%20सादर%20आमंत्रित%20किया%20जाता%20है।%0A📅%2011-12-2026%0A📍%20बिन्दा%20वाटिका%2C%20जगदेव%20पथ%2C%20पटना%20800014%0A🙏%20कृपया%20पधारें।"
+           target="_blank" rel="noopener">📲 शेयर करें</a>
+        <button class="a-btn cal" onclick="addToCalendar()">📅 Calendar</button>
+      </div>
+
+      <div class="g-rule c sr"><span>✦</span></div>
+
+      <div class="cl-couple sr">
+        पंकज<span class="cl-amp">&amp;</span>मोनिका
+      </div>
+      <p class="cl-date sr">११ · १२ · २०२६</p>
+
+    </div>
+  </section>
+
+  <div id="footer">
+    <p>बिन्दा वाटिका, जगदेव पथ, पटना 800014</p>
+    <p>पंकज कु. गुप्ता &nbsp;·&nbsp; मोनिका कुमारी</p>
+  </div>
+
+</div><!-- /main -->
+
+<script>
+/* Open ─────────────────────────────────────────── */
+function openInvitation(){
+  const o=document.getElementById('opening'),m=document.getElementById('main');
+  o.classList.add('closing');
+  document.body.style.overflow='auto';
+  setTimeout(()=>{o.style.display='none';m.classList.add('visible');runPetals();},900);
+}
+document.body.style.overflow='hidden';
+
+/* Countdown ────────────────────────────────────── */
+function tick(){
+  const diff=new Date('2026-12-11T00:00:00')-new Date();
+  if(diff<=0){['cd-d','cd-h','cd-m','cd-s'].forEach(id=>(document.getElementById(id).textContent='0'));return;}
+  document.getElementById('cd-d').textContent=String(Math.floor(diff/86400000)).padStart(2,'0');
+  document.getElementById('cd-h').textContent=String(Math.floor(diff%86400000/3600000)).padStart(2,'0');
+  document.getElementById('cd-m').textContent=String(Math.floor(diff%3600000/60000)).padStart(2,'0');
+  document.getElementById('cd-s').textContent=String(Math.floor(diff%60000/1000)).padStart(2,'0');
+}
+tick(); setInterval(tick,1000);
+
+/* Scroll reveal ────────────────────────────────── */
+const obs=new IntersectionObserver(es=>{
+  es.forEach(e=>{
+    if(!e.isIntersecting)return;
+    const d=parseInt(e.target.dataset.delay||0);
+    setTimeout(()=>e.target.classList.add('in'),d);
+  });
+},{threshold:.08,rootMargin:'0px 0px -24px 0px'});
+document.querySelectorAll('.sr,.sr-l,.tl-row').forEach(el=>obs.observe(el));
+
+/* Petals — marigold orange & saffron, one-time burst ── */
+function runPetals(){
+  if(window.matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const cv=document.getElementById('petal-canvas');
+  const cx=cv.getContext('2d');
+  const rs=()=>{cv.width=innerWidth;cv.height=innerHeight};
+  rs(); window.addEventListener('resize',rs,{passive:true});
+  /* Marigold + rose petal palette — matches saffron/gold theme */
+  const C=['#e06820','#d4a020','#c85818','#e8a830','#d47828'];
+  const p=[]; let s=0, MAX=45;
+  const t=setInterval(()=>{
+    if(s>=MAX){clearInterval(t);return;}
+    p.push({
+      x:Math.random()*cv.width, y:-14,
+      rx:Math.random()*8+4, ry:Math.random()*5+2,
+      rot:Math.random()*Math.PI*2, rv:(Math.random()-.5)*.05,
+      vx:(Math.random()-.5)*.9, vy:Math.random()*1.1+.5,
+      a:Math.random()*.45+.3,
+      w:Math.random()*Math.PI*2, wv:Math.random()*.03+.01,
+      c:C[Math.floor(Math.random()*C.length)],
+    });
+    s++;
+  },90);
+  let run=true;
+  (function draw(){
+    if(!run)return;
+    cx.clearRect(0,0,cv.width,cv.height);
+    for(let i=p.length-1;i>=0;i--){
+      const f=p[i];
+      f.x+=f.vx+Math.sin(f.w)*.4; f.y+=f.vy;
+      f.rot+=f.rv; f.w+=f.wv;
+      if(f.y>cv.height+20){p.splice(i,1);continue;}
+      cx.save(); cx.translate(f.x,f.y); cx.rotate(f.rot);
+      cx.globalAlpha=f.a; cx.fillStyle=f.c;
+      cx.beginPath(); cx.ellipse(0,0,f.rx,f.ry,0,0,Math.PI*2);
+      cx.fill(); cx.restore();
+    }
+    if(s>=MAX&&p.length===0){run=false;cv.classList.add('done');}
+    else requestAnimationFrame(draw);
+  })();
+}
+
+/* Calendar ─────────────────────────────────────── */
+function addToCalendar(){
+  const ics=[
+    'BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//PankajMonika//Wedding//EN',
+    'BEGIN:VEVENT','DTSTART:20261211T000000','DTEND:20261212T000000',
+    'SUMMARY:शुभ विवाह – पंकज & मोनिका',
+    'DESCRIPTION:पंकज कु. गुप्ता & मोनिका कुमारी का शुभ विवाह',
+    'LOCATION:Binda Vatika, Jagdev Path, Patna 800014',
+    'BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY',
+    'DESCRIPTION:Wedding tomorrow 🎉','END:VALARM',
+    'END:VEVENT','END:VCALENDAR',
+  ].join('\r\n');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar;charset=utf-8'}));
+  a.download='pankaj-monika-wedding.ics';
+  a.click(); URL.revokeObjectURL(a.href);
+}
+
+/* Reduced-motion bypass ────────────────────────── */
+if(window.matchMedia('(prefers-reduced-motion:reduce)').matches){
+  document.getElementById('opening').style.display='none';
+  document.getElementById('main').classList.add('visible');
+  document.body.style.overflow='auto';
+  document.querySelectorAll('.sr,.sr-l,.tl-row').forEach(el=>el.classList.add('in'));
+}
+</script>
+</body>
+</html>
